@@ -3,18 +3,10 @@ import {
   Users, 
   Accessibility, 
   MapPin, 
-  Phone, 
-  CheckCircle, 
-  Clock, 
-  AlertCircle, 
-  Search, 
-  UserCheck, 
   ArrowRight, 
-  Plus, 
-  HeartHandshake,
-  Tag
+  HeartHandshake
 } from 'lucide-react';
-import { Vehicle, Passenger } from '../../../types/fleet';
+import { Vehicle } from '../../../types/fleet';
 
 interface PassengerManifestTabProps {
   vehicle: Vehicle;
@@ -30,10 +22,10 @@ export const PassengerManifestTab: React.FC<PassengerManifestTabProps> = ({
 
   if (!manifest || !manifest.isCommunityTransport) {
     return (
-      <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-8 text-center text-xs">
-        <Users className="w-10 h-10 text-slate-500 mx-auto mb-3" />
-        <h4 className="font-bold text-slate-200 text-sm">Commercial Freight / Cargo Asset</h4>
-        <p className="text-slate-400 mt-1 max-w-sm mx-auto">
+      <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-6 text-center text-[var(--soul-text-xs)]">
+        <Users className="w-8 h-8 text-[var(--soul-fg-muted)] mx-auto mb-2" />
+        <h4 className="font-bold text-[var(--soul-fg-primary)] text-sm">Commercial Freight / Haul Asset</h4>
+        <p className="text-[var(--soul-fg-muted)] mt-1 max-w-xs mx-auto">
           This vehicle is registered under Commercial Hauling and does not carry passenger manifests.
         </p>
       </div>
@@ -49,55 +41,55 @@ export const PassengerManifestTab: React.FC<PassengerManifestTabProps> = ({
   );
 
   return (
-    <div className="space-y-4 text-xs">
-      {/* Community Transport Occupancy & Wheelchair Capacity Header */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-3">
+    <div className="space-y-4 text-[var(--soul-text-xs)]">
+      {/* 1. Live Capacity & WAV Status Header */}
+      <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3.5 space-y-3 shadow-soul-e1">
         <div className="flex items-center justify-between">
-          <div className="font-bold text-[11px] text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-            <Users className="w-4 h-4 text-cyan-400" />
-            Live Passenger Capacity & Boarding
-          </div>
-          <span className="text-[10px] bg-cyan-500/10 text-cyan-400 font-semibold px-2 py-0.5 rounded border border-cyan-500/30">
-            Community Transit Enabled
+          <span className="soul-micro flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-[var(--soul-accent)]" />
+            TRANSIT PASSENGER CAPACITY
+          </span>
+          <span className="soul-micro px-2 py-0.5 rounded-soul-xs bg-[var(--soul-accent-quiet)] text-[var(--soul-accent)] border border-[var(--soul-accent)]/30 font-bold">
+            COMMUNITY TRANSIT
           </span>
         </div>
 
         {/* Capacity Gauges */}
         <div className="grid grid-cols-2 gap-3">
-          {/* Passenger Occupancy */}
-          <div className="bg-slate-950/70 p-3 rounded-lg border border-slate-800">
-            <div className="flex items-center justify-between text-slate-400 mb-1">
-              <span>Seated Passengers</span>
-              <span className="font-mono text-cyan-300 font-bold">{occupancyPct}% Full</span>
+          {/* Seated */}
+          <div className="bg-[var(--soul-bg-sunken)] p-2.5 rounded-soul-md border border-[var(--soul-line-subtle)]">
+            <div className="flex items-center justify-between text-[var(--soul-fg-muted)] mb-1">
+              <span className="soul-micro">SEATED</span>
+              <span className="font-mono text-[var(--soul-accent)] font-bold tabular-nums">{occupancyPct}%</span>
             </div>
-            <div className="text-xl font-extrabold text-white font-mono">
-              {manifest.currentCount} <span className="text-xs text-slate-400 font-normal">/ {manifest.maxCapacity} Max</span>
+            <div className="text-xl font-extrabold text-[var(--soul-fg-primary)] font-mono tabular-nums">
+              {manifest.currentCount} <span className="text-xs text-[var(--soul-fg-muted)] font-normal">/ {manifest.maxCapacity} Max</span>
             </div>
-            <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden mt-2">
+            <div className="w-full bg-[var(--soul-bg-surface)] h-1.5 rounded-full overflow-hidden mt-2">
               <div
-                className={`h-full ${occupancyPct > 90 ? 'bg-amber-500' : 'bg-cyan-500'}`}
+                className={`h-full ${occupancyPct > 90 ? 'bg-[var(--soul-status-warn)]' : 'bg-[var(--soul-accent)]'}`}
                 style={{ width: `${occupancyPct}%` }}
               />
             </div>
           </div>
 
           {/* Wheelchair Accessible Slots */}
-          <div className="bg-slate-950/70 p-3 rounded-lg border border-slate-800">
-            <div className="flex items-center justify-between text-slate-400 mb-1">
-              <span className="flex items-center gap-1">
-                <Accessibility className="w-3.5 h-3.5 text-blue-400" />
-                Wheelchair Slots
+          <div className="bg-[var(--soul-bg-sunken)] p-2.5 rounded-soul-md border border-[var(--soul-line-subtle)]">
+            <div className="flex items-center justify-between text-[var(--soul-fg-muted)] mb-1">
+              <span className="soul-micro flex items-center gap-1">
+                <Accessibility className="w-3 h-3 text-[var(--soul-action-bg)]" />
+                WAV SLOTS
               </span>
-              <span className="font-mono text-blue-300 font-bold">
+              <span className="font-mono text-[var(--soul-action-bg)] font-bold tabular-nums">
                 {manifest.wheelchairsOnboard} / {manifest.maxWheelchairSlots}
               </span>
             </div>
-            <div className="text-xl font-extrabold text-white font-mono">
-              {manifest.wheelchairsOnboard} <span className="text-xs text-slate-400 font-normal">Active WAV</span>
+            <div className="text-xl font-extrabold text-[var(--soul-fg-primary)] font-mono tabular-nums">
+              {manifest.wheelchairsOnboard} <span className="text-xs text-[var(--soul-fg-muted)] font-normal">Active WAV</span>
             </div>
-            <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden mt-2">
+            <div className="w-full bg-[var(--soul-bg-surface)] h-1.5 rounded-full overflow-hidden mt-2">
               <div
-                className="h-full bg-blue-500"
+                className="h-full bg-[var(--soul-action-bg)]"
                 style={{ width: `${(manifest.wheelchairsOnboard / manifest.maxWheelchairSlots) * 100}%` }}
               />
             </div>
@@ -105,21 +97,21 @@ export const PassengerManifestTab: React.FC<PassengerManifestTabProps> = ({
         </div>
       </div>
 
-      {/* Approaching Stop Card */}
+      {/* 2. Approaching Scheduled Stop Card */}
       {manifest.nextStop && (
-        <div className="bg-gradient-to-r from-blue-950/50 via-slate-900 to-slate-900 border border-blue-500/30 rounded-xl p-3.5">
-          <div className="flex items-center justify-between text-[11px] text-blue-300 font-semibold mb-1">
-            <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-blue-400 animate-bounce" />
-              Approaching Scheduled Stop
+        <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-accent)]/40 rounded-soul-lg p-3 shadow-soul-e1">
+          <div className="flex items-center justify-between text-[11px] mb-1">
+            <span className="soul-micro text-[var(--soul-accent)] flex items-center gap-1.5 font-bold">
+              <MapPin className="w-3.5 h-3.5 text-[var(--soul-accent)]" />
+              APPROACHING SCHEDULED STOP
             </span>
-            <span className="text-white font-mono bg-blue-600/30 px-2 py-0.5 rounded">
-              ETA: {manifest.nextStop.etaMinutes} min ({manifest.nextStop.distanceKm} km)
+            <span className="soul-micro font-mono bg-[var(--soul-accent-quiet)] text-[var(--soul-accent)] px-2 py-0.5 rounded-soul-xs font-bold tabular-nums">
+              ETA: {manifest.nextStop.etaMinutes} MIN ({manifest.nextStop.distanceKm} KM)
             </span>
           </div>
-          <div className="text-sm font-bold text-white mt-1">{manifest.nextStop.name}</div>
-          <div className="text-[11px] text-slate-300 mt-1 flex items-center gap-2">
-            <span className="px-1.5 py-0.5 bg-blue-500/20 text-blue-300 rounded font-medium text-[10px]">
+          <div className="text-[var(--soul-text-sm)] font-bold text-[var(--soul-fg-primary)] mt-1">{manifest.nextStop.name}</div>
+          <div className="text-[11px] text-[var(--soul-fg-secondary)] mt-1 flex items-center gap-2">
+            <span className="soul-micro px-1.5 py-0.5 bg-[var(--soul-action-bg)]/15 text-[var(--soul-action-bg)] rounded-soul-xs font-semibold">
               {manifest.nextStop.action}
             </span>
             <span>{manifest.nextStop.passengerChanges}</span>
@@ -127,23 +119,22 @@ export const PassengerManifestTab: React.FC<PassengerManifestTabProps> = ({
         </div>
       )}
 
-      {/* Passenger Manifest Roster & Actions */}
-      <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 space-y-3">
+      {/* 3. Passenger Manifest Roster */}
+      <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3.5 space-y-2.5 shadow-soul-e1">
         <div className="flex items-center justify-between">
-          <div className="font-bold text-[11px] text-slate-300 uppercase tracking-wider">
-            Passenger Manifest ({manifest.passengers.length} Booked)
-          </div>
+          <span className="soul-micro">
+            PASSENGER ROSTER ({manifest.passengers.length} BOOKED)
+          </span>
           <input
             type="text"
-            placeholder="Filter passenger or stop..."
+            placeholder="Search passenger..."
             value={filterQuery}
             onChange={(e) => setFilterQuery(e.target.value)}
-            className="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-[11px] text-slate-200 placeholder-slate-500 w-44 focus:outline-none focus:border-blue-500"
+            className="bg-[var(--soul-bg-sunken)] border border-[var(--soul-line)] rounded-soul-sm px-2 py-1 text-[11px] text-[var(--soul-fg-primary)] placeholder-[var(--soul-fg-muted)] w-36 focus:outline-none focus:border-[var(--soul-accent)]"
           />
         </div>
 
-        {/* Passenger Cards */}
-        <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+        <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
           {filteredPassengers.map((p) => {
             const isBoarded = p.status === 'boarded';
             const isScheduled = p.status === 'scheduled';
@@ -152,63 +143,62 @@ export const PassengerManifestTab: React.FC<PassengerManifestTabProps> = ({
             return (
               <div
                 key={p.id}
-                className={`p-3 rounded-lg border transition-all ${
+                className={`p-2.5 rounded-soul-md border transition ${
                   isBoarded
-                    ? 'bg-slate-950/80 border-cyan-500/40'
+                    ? 'bg-[var(--soul-bg-sunken)] border-[var(--soul-accent)]/40'
                     : isDroppedOff
-                    ? 'bg-slate-950/40 border-slate-800 opacity-60'
-                    : 'bg-slate-950/60 border-slate-800'
+                    ? 'bg-[var(--soul-bg-sunken)] border-[var(--soul-line-subtle)] opacity-50'
+                    : 'bg-[var(--soul-bg-sunken)] border-[var(--soul-line)]'
                 }`}
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-white text-xs">{p.name}</span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-[var(--soul-fg-primary)] text-xs">{p.name}</span>
                       {p.requiresWheelchair && (
-                        <span className="px-1.5 py-0.5 bg-blue-500/20 text-blue-400 rounded text-[9px] font-bold flex items-center gap-0.5">
+                        <span className="soul-micro px-1 py-0.2 bg-[var(--soul-action-bg)]/20 text-[var(--soul-action-bg)] rounded-soul-xs font-bold flex items-center gap-0.5">
                           <Accessibility className="w-2.5 h-2.5" />
-                          WAV Required
+                          WAV
                         </span>
                       )}
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                      <span className="soul-micro px-1 py-0.2 rounded-soul-xs bg-[var(--soul-bg-surface)] text-[var(--soul-fg-muted)] font-mono">
                         {p.fareStatus}
                       </span>
                     </div>
 
-                    <div className="mt-1.5 flex items-center gap-2 text-[11px] text-slate-300">
-                      <span className="text-emerald-400 font-medium">Pickup: {p.pickupStop}</span>
-                      <ArrowRight className="w-3 h-3 text-slate-500" />
-                      <span className="text-blue-400 font-medium">Drop: {p.dropoffStop}</span>
+                    <div className="mt-1 flex items-center gap-1.5 text-[10px] text-[var(--soul-fg-secondary)]">
+                      <span className="text-[var(--soul-status-ok)]">Pickup: {p.pickupStop}</span>
+                      <ArrowRight className="w-2.5 h-2.5 text-[var(--soul-fg-muted)]" />
+                      <span className="text-[var(--soul-accent)]">Drop: {p.dropoffStop}</span>
                     </div>
 
                     {p.specialAssistance && (
-                      <div className="mt-1 flex items-center gap-1 text-[10px] text-amber-300/90 font-medium">
-                        <HeartHandshake className="w-3 h-3 text-amber-400" />
+                      <div className="mt-1 flex items-center gap-1 text-[10px] text-[var(--soul-status-warn)] font-medium">
+                        <HeartHandshake className="w-3 h-3 text-[var(--soul-status-warn)]" />
                         Assist: {p.specialAssistance}
                       </div>
                     )}
                   </div>
 
-                  {/* Status Badges & Quick Action */}
-                  <div className="flex flex-col items-end gap-1.5">
+                  {/* Actions */}
+                  <div className="flex flex-col items-end gap-1">
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
+                      className={`soul-micro px-1.5 py-0.5 rounded-soul-xs font-bold ${
                         isBoarded
-                          ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                          ? 'bg-[var(--soul-status-ok-bg)] text-[var(--soul-status-ok)]'
                           : isScheduled
-                          ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                          : 'bg-slate-800 text-slate-400'
+                          ? 'bg-[var(--soul-status-warn-bg)] text-[var(--soul-status-warn)]'
+                          : 'bg-[var(--soul-bg-surface)] text-[var(--soul-fg-muted)]'
                       }`}
                     >
                       {p.status.replace('_', ' ')}
                     </span>
 
-                    {/* Interactive Boarding Toggles */}
                     <div className="flex items-center gap-1">
                       {isScheduled && (
                         <button
                           onClick={() => updatePassengerStatus(vehicle.id, p.id, 'boarded')}
-                          className="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[10px] font-bold transition shadow"
+                          className="px-2 py-0.5 bg-[var(--soul-status-ok)] hover:bg-[var(--soul-jade-600)] text-slate-950 font-bold rounded-soul-xs text-[10px] transition shadow-soul-e1"
                         >
                           Board
                         </button>
@@ -216,7 +206,7 @@ export const PassengerManifestTab: React.FC<PassengerManifestTabProps> = ({
                       {isBoarded && (
                         <button
                           onClick={() => updatePassengerStatus(vehicle.id, p.id, 'dropped_off')}
-                          className="px-2 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded text-[10px] font-bold transition shadow"
+                          className="px-2 py-0.5 bg-[var(--soul-action-bg)] hover:bg-[var(--soul-action-bg-hover)] text-white font-bold rounded-soul-xs text-[10px] transition shadow-soul-e1"
                         >
                           Drop Off
                         </button>

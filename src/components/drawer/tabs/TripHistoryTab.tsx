@@ -1,11 +1,7 @@
 import React from 'react';
 import { 
   History, 
-  MapPin, 
   Clock, 
-  Gauge, 
-  TrendingUp, 
-  Calendar, 
   Download 
 } from 'lucide-react';
 import { Vehicle } from '../../../types/fleet';
@@ -18,62 +14,62 @@ export const TripHistoryTab: React.FC<TripHistoryTabProps> = ({ vehicle }) => {
   const history = vehicle.routeHistory;
 
   return (
-    <div className="space-y-4 text-xs">
-      {/* Trip Summary Card */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between">
+    <div className="space-y-4 text-[var(--soul-text-xs)]">
+      {/* 1. Trip Summary Card */}
+      <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3.5 flex items-center justify-between shadow-soul-e1">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-            <History className="w-3.5 h-3.5 text-blue-400" />
-            Today's Telemetry Log
+          <div className="soul-micro flex items-center gap-1.5">
+            <History className="w-3.5 h-3.5 text-[var(--soul-accent)]" />
+            TELEMETRY LOGBOOK
           </div>
-          <div className="text-white font-bold text-sm mt-1">
-            {vehicle.driver.tripsTodayCount} Completed Trips • {vehicle.driver.distanceDrivenTodayKm} km
+          <div className="text-[var(--soul-fg-primary)] font-bold text-sm mt-1 font-mono tabular-nums">
+            {vehicle.driver.tripsTodayCount} Completed Trips · {vehicle.driver.distanceDrivenTodayKm} km
           </div>
         </div>
-        <button className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-semibold border border-slate-700 transition">
+        <button className="flex items-center gap-1.5 px-2.5 py-1 rounded-soul-xs bg-[var(--soul-bg-sunken)] hover:bg-[var(--soul-bg-hover)] text-[var(--soul-fg-secondary)] text-[10px] font-semibold border border-[var(--soul-line)] transition font-mono">
           <Download className="w-3 h-3" />
-          Export CSV
+          CSV EXPORT
         </button>
       </div>
 
-      {/* GPS Waypoint Breadcrumb Trail List */}
-      <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 space-y-3">
-        <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-          Recent GPS Breadcrumbs (2-Sec Interval)
+      {/* 2. GPS Waypoint Logs (2-sec intervals) */}
+      <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3.5 space-y-2.5 shadow-soul-e1">
+        <div className="soul-micro">
+          GPS BREADCRUMBS (2S TELEMETRY STREAM)
         </div>
 
-        <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+        <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
           {history.map((wp, idx) => (
             <div
               key={idx}
-              className="bg-slate-950/60 border border-slate-800/80 rounded-lg p-2.5 flex items-center justify-between"
+              className="bg-[var(--soul-bg-sunken)] border border-[var(--soul-line-subtle)] rounded-soul-sm p-2 flex items-center justify-between font-mono"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-blue-600/20 text-blue-400 flex items-center justify-center font-mono text-[10px] font-bold">
+                <div className="w-5 h-5 rounded-full bg-[var(--soul-accent-quiet)] text-[var(--soul-accent)] flex items-center justify-center text-[9px] font-bold">
                   {history.length - idx}
                 </div>
                 <div>
-                  <div className="font-mono text-slate-200 font-semibold text-[11px]">
-                    Lat: {wp.lat.toFixed(5)}, Lng: {wp.lng.toFixed(5)}
+                  <div className="text-[var(--soul-fg-primary)] font-semibold text-[11px] tabular-nums">
+                    LAT {wp.lat.toFixed(5)} · LNG {wp.lng.toFixed(5)}
                   </div>
-                  <div className="text-[10px] text-slate-400 flex items-center gap-2 mt-0.5">
+                  <div className="text-[10px] text-[var(--soul-fg-muted)] flex items-center gap-2 mt-0.5">
                     <span className="flex items-center gap-1">
                       <Clock className="w-2.5 h-2.5" />
                       {wp.timestamp}
                     </span>
-                    <span>•</span>
-                    <span className="text-emerald-400 font-mono font-medium">{wp.speed} km/h</span>
+                    <span>·</span>
+                    <span className="text-[var(--soul-status-ok)] tabular-nums">{wp.speed} km/h</span>
                   </div>
                 </div>
               </div>
 
-              <div className="text-[10px] text-slate-400 font-mono">
+              <div className="soul-micro">
                 {idx === history.length - 1 ? (
-                  <span className="px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 rounded font-bold">
-                    Latest Ping
+                  <span className="px-1.5 py-0.2 bg-[var(--soul-status-ok-bg)] text-[var(--soul-status-ok)] rounded-soul-xs font-bold">
+                    LATEST PING
                   </span>
                 ) : (
-                  'Logged'
+                  'LOGGED'
                 )}
               </div>
             </div>

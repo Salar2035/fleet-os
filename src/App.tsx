@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/layout/Header';
 import { FleetView } from './components/views/FleetView';
 import { SafetyHubView } from './components/views/SafetyHubView';
@@ -6,11 +6,25 @@ import { ComplianceView } from './components/views/ComplianceView';
 import { MaintenanceView } from './components/views/MaintenanceView';
 import { CommunityDispatchView } from './components/views/CommunityDispatchView';
 import { DriverMobileAppSimulator } from './components/views/DriverMobileAppSimulator';
+import { CommandPalette } from './components/common/CommandPalette';
 import { useFleetSimulation } from './hooks/useFleetSimulation';
 
 export function App() {
   const [activeView, setActiveView] = useState<'fleet' | 'safety' | 'compliance' | 'maintenance' | 'dispatch'>('fleet');
   const [isDriverAppOpen, setIsDriverAppOpen] = useState<boolean>(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
+
+  // Soul Design System Theme & Density states
+  const [currentTheme, setCurrentTheme] = useState<'deep-field' | 'daylight' | 'field'>('deep-field');
+  const [currentDensity, setCurrentDensity] = useState<'comfortable' | 'compact' | 'dense'>('compact');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', currentTheme);
+  }, [currentTheme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-density', currentDensity);
+  }, [currentDensity]);
 
   const {
     vehicles,
@@ -53,8 +67,8 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b1320] text-slate-100 flex flex-col overflow-hidden font-sans">
-      {/* Enterprise Top Navigation & KPI Sub-Bar */}
+    <div className="min-h-screen bg-[var(--soul-bg-base)] text-[var(--soul-fg-primary)] flex flex-col overflow-hidden font-sans">
+      {/* Soul Top Bar (56px) + Context Bar (40px) */}
       <Header
         activeView={activeView}
         setActiveView={setActiveView}
@@ -66,6 +80,11 @@ export function App() {
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         onOpenDriverAppModal={() => setIsDriverAppOpen(true)}
+        onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+        currentTheme={currentTheme}
+        setTheme={setCurrentTheme}
+        currentDensity={currentDensity}
+        setDensity={setCurrentDensity}
       />
 
       {/* Main Viewport */}
@@ -128,7 +147,7 @@ export function App() {
         )}
       </main>
 
-      {/* Driver Mobile Companion Simulator Modal */}
+      {/* Mobile Driver Terminal Simulator Modal */}
       {selectedVehicle && (
         <DriverMobileAppSimulator
           vehicle={selectedVehicle}
@@ -137,6 +156,17 @@ export function App() {
           updatePassengerStatus={updatePassengerStatus}
         />
       )}
+
+      {/* Soul Command Palette (⌘K) */}
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        vehicles={vehicles}
+        onSelectVehicle={handleSelectVehicleFromModule}
+        onNavigate={setActiveView}
+        onToggleTheme={setCurrentTheme}
+        onToggleDensity={setCurrentDensity}
+      />
     </div>
   );
 }

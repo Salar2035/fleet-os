@@ -6,15 +6,11 @@ import {
   MapPin, 
   Compass, 
   Activity, 
-  Thermometer, 
-  Cpu, 
-  Route, 
-  Clock, 
+  PowerOff, 
   Lock, 
   Unlock, 
-  PowerOff, 
-  Volume2, 
-  AlertTriangle 
+  AlertTriangle, 
+  Route 
 } from 'lucide-react';
 import { Vehicle } from '../../../types/fleet';
 
@@ -32,124 +28,116 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
   toggleHazardFlashing
 }) => {
   return (
-    <div className="space-y-4 text-xs">
-      {/* Remote Action Quick Toolbar */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-3 shadow-inner">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center justify-between">
-          <span>Remote Telematics Commands</span>
-          <span className="text-[10px] text-emerald-400 font-mono">Encrypted Gateway Active</span>
+    <div className="space-y-4 text-[var(--soul-text-xs)]">
+      {/* 1. Remote Encrypted Telematics Commands */}
+      <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3 shadow-soul-e1">
+        <div className="flex items-center justify-between mb-2">
+          <span className="soul-micro">REMOTE CAN-BUS GATEWAY</span>
+          <span className="soul-micro text-[var(--soul-status-ok)]">ENCRYPTED 256-BIT</span>
         </div>
+
         <div className="grid grid-cols-3 gap-2">
-          {/* Remote Immobilizer / Disable Engine */}
+          {/* Immobilizer */}
           <button
             onClick={() => toggleImmobilizer(vehicle.id)}
-            className={`flex flex-col items-center justify-center p-2.5 rounded-lg border text-center transition-all ${
+            className={`flex flex-col items-center justify-center p-2.5 rounded-soul-sm border text-center transition ${
               vehicle.isImmobilized
-                ? 'bg-rose-500/20 border-rose-500/50 text-rose-400 shadow-lg shadow-rose-500/10'
-                : 'bg-slate-800/80 hover:bg-slate-800 border-slate-700/60 text-slate-300'
+                ? 'bg-[var(--soul-status-alert-bg)] border-[var(--soul-status-alert)] text-[var(--soul-status-alert)]'
+                : 'bg-[var(--soul-bg-sunken)] hover:bg-[var(--soul-bg-hover)] border-[var(--soul-line)] text-[var(--soul-fg-secondary)]'
             }`}
           >
             <PowerOff className="w-4 h-4 mb-1" />
             <span className="font-semibold text-[11px]">
-              {vehicle.isImmobilized ? 'Engine Disabled' : 'Immobilize'}
+              {vehicle.isImmobilized ? 'Disabled' : 'Immobilize'}
             </span>
-            <span className="text-[9px] text-slate-400">Anti-theft</span>
+            <span className="soul-micro text-[9px] mt-0.5">Anti-Theft</span>
           </button>
 
-          {/* Door Lock / Unlock */}
+          {/* Door Lock */}
           <button
             onClick={() => toggleDoorLock(vehicle.id)}
-            className={`flex flex-col items-center justify-center p-2.5 rounded-lg border text-center transition-all ${
+            className={`flex flex-col items-center justify-center p-2.5 rounded-soul-sm border text-center transition ${
               vehicle.isDoorsLocked
-                ? 'bg-blue-500/20 border-blue-500/50 text-blue-400 shadow-lg shadow-blue-500/10'
-                : 'bg-slate-800/80 hover:bg-slate-800 border-slate-700/60 text-slate-300'
+                ? 'bg-[var(--soul-action-bg)]/20 border-[var(--soul-action-bg)] text-[var(--soul-action-bg)]'
+                : 'bg-[var(--soul-bg-sunken)] hover:bg-[var(--soul-bg-hover)] border-[var(--soul-line)] text-[var(--soul-fg-secondary)]'
             }`}
           >
             {vehicle.isDoorsLocked ? <Lock className="w-4 h-4 mb-1" /> : <Unlock className="w-4 h-4 mb-1" />}
             <span className="font-semibold text-[11px]">
-              {vehicle.isDoorsLocked ? 'Doors Locked' : 'Doors Unlocked'}
+              {vehicle.isDoorsLocked ? 'Locked' : 'Unlocked'}
             </span>
-            <span className="text-[9px] text-slate-400">Cabin Security</span>
+            <span className="soul-micro text-[9px] mt-0.5">Cabin Sec</span>
           </button>
 
-          {/* Hazard Flashers */}
+          {/* Hazard Flash */}
           <button
             onClick={() => toggleHazardFlashing(vehicle.id)}
-            className={`flex flex-col items-center justify-center p-2.5 rounded-lg border text-center transition-all ${
+            className={`flex flex-col items-center justify-center p-2.5 rounded-soul-sm border text-center transition ${
               vehicle.isHazardFlashing
-                ? 'bg-amber-500/20 border-amber-500/50 text-amber-400 shadow-lg shadow-amber-500/10 animate-pulse'
-                : 'bg-slate-800/80 hover:bg-slate-800 border-slate-700/60 text-slate-300'
+                ? 'bg-[var(--soul-status-warn-bg)] border-[var(--soul-status-warn)] text-[var(--soul-status-warn)] animate-pulse'
+                : 'bg-[var(--soul-bg-sunken)] hover:bg-[var(--soul-bg-hover)] border-[var(--soul-line)] text-[var(--soul-fg-secondary)]'
             }`}
           >
             <AlertTriangle className="w-4 h-4 mb-1" />
             <span className="font-semibold text-[11px]">
-              {vehicle.isHazardFlashing ? 'Hazards ON' : 'Flash Hazards'}
+              {vehicle.isHazardFlashing ? 'Hazards ON' : 'Flash'}
             </span>
-            <span className="text-[9px] text-slate-400">Location Alert</span>
+            <span className="soul-micro text-[9px] mt-0.5">Alert</span>
           </button>
         </div>
       </div>
 
-      {/* Speed & Telemetry Gauges Card */}
+      {/* 2. Speed & Energy Gauges (R3: Unit & Basis) */}
       <div className="grid grid-cols-2 gap-3">
-        {/* Speed Dial Card */}
-        <div className="bg-slate-900/80 border border-slate-800/90 rounded-xl p-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="flex items-center gap-1.5 font-medium">
-              <Gauge className="w-3.5 h-3.5 text-blue-400" />
-              Live Speed
+        {/* Speed */}
+        <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3 flex flex-col justify-between shadow-soul-e1">
+          <div className="flex items-center justify-between text-[var(--soul-fg-muted)]">
+            <span className="soul-micro flex items-center gap-1">
+              <Gauge className="w-3.5 h-3.5 text-[var(--soul-accent)]" />
+              LIVE SPEED
             </span>
-            <span className="text-[10px] uppercase font-bold text-slate-400">OBD-II CAN</span>
+            <span className="soul-micro">CAN-BUS</span>
           </div>
           <div className="my-2 flex items-baseline gap-1">
-            <span className="text-3xl font-extrabold text-white font-mono tracking-tight">
+            <span className="text-3xl font-extrabold text-[var(--soul-fg-primary)] font-mono tabular-nums tracking-tight">
               {vehicle.speedKmh}
             </span>
-            <span className="text-slate-400 font-semibold">km/h</span>
-            <span className="text-[10px] text-slate-400 ml-auto font-mono">
-              ({Math.round(vehicle.speedKmh * 0.621371)} mph)
+            <span className="text-[var(--soul-fg-muted)] font-mono text-xs">km/h</span>
+            <span className="soul-micro ml-auto">
+              ({Math.round(vehicle.speedKmh * 0.621371)} MPH)
             </span>
           </div>
-          {/* Progress bar indication */}
-          <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+          <div className="w-full bg-[var(--soul-bg-sunken)] h-1.5 rounded-full overflow-hidden">
             <div
-              className={`h-full transition-all duration-500 ${
-                vehicle.speedKmh > 80 ? 'bg-amber-500' : vehicle.speedKmh > 0 ? 'bg-emerald-500' : 'bg-slate-600'
-              }`}
+              className="h-full bg-[var(--soul-action-bg)] transition-all duration-300"
               style={{ width: `${Math.min(100, (vehicle.speedKmh / 120) * 100)}%` }}
             />
           </div>
         </div>
 
-        {/* Fuel or EV Battery Card */}
-        <div className="bg-slate-900/80 border border-slate-800/90 rounded-xl p-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="flex items-center gap-1.5 font-medium">
-              {vehicle.isElectric ? (
-                <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
-              ) : (
-                <Fuel className="w-3.5 h-3.5 text-amber-400" />
-              )}
-              {vehicle.isElectric ? 'Battery SOC' : 'Fuel Level'}
+        {/* Fuel / Battery */}
+        <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3 flex flex-col justify-between shadow-soul-e1">
+          <div className="flex items-center justify-between text-[var(--soul-fg-muted)]">
+            <span className="soul-micro flex items-center gap-1">
+              {vehicle.isElectric ? <BatteryCharging className="w-3.5 h-3.5 text-[var(--soul-status-ok)]" /> : <Fuel className="w-3.5 h-3.5 text-[var(--soul-status-warn)]" />}
+              {vehicle.isElectric ? 'BATTERY SOC' : 'FUEL TANK'}
             </span>
-            <span className="text-[10px] font-mono text-emerald-400">
-              {vehicle.isElectric ? 'Lithium-Ion' : 'Diesel/Gas'}
-            </span>
+            <span className="soul-modelled-badge">MODELLED</span>
           </div>
           <div className="my-2 flex items-baseline gap-1">
-            <span className="text-3xl font-extrabold text-white font-mono tracking-tight">
+            <span className="text-3xl font-extrabold text-[var(--soul-fg-primary)] font-mono tabular-nums tracking-tight">
               {vehicle.isElectric ? vehicle.batterySocPct : vehicle.fuelLevelPct}%
             </span>
-            <span className="text-slate-400 text-[10px] ml-auto">
-              Est. range {vehicle.isElectric ? Math.round(vehicle.batterySocPct * 3.2) : Math.round(vehicle.fuelLevelPct * 5.4)} km
+            <span className="text-[var(--soul-fg-muted)] font-mono text-[10px] ml-auto">
+              Est. {vehicle.isElectric ? Math.round(vehicle.batterySocPct * 3.2) : Math.round(vehicle.fuelLevelPct * 5.4)} km
             </span>
           </div>
-          <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+          <div className="w-full bg-[var(--soul-bg-sunken)] h-1.5 rounded-full overflow-hidden">
             <div
-              className={`h-full transition-all duration-500 ${
+              className={`h-full transition-all duration-300 ${
                 (vehicle.isElectric ? vehicle.batterySocPct : vehicle.fuelLevelPct) < 20
-                  ? 'bg-rose-500'
-                  : 'bg-emerald-500'
+                  ? 'bg-[var(--soul-status-alert)]'
+                  : 'bg-[var(--soul-status-ok)]'
               }`}
               style={{ width: `${vehicle.isElectric ? vehicle.batterySocPct : vehicle.fuelLevelPct}%` }}
             />
@@ -157,75 +145,73 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         </div>
       </div>
 
-      {/* Real-Time Telematics Metrics Grid */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 space-y-2.5">
-        <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-          Telemetry & Powertrain Status
-        </div>
+      {/* 3. Telemetry Metrics Matrix (Soul §10.4 Stat Tiles) */}
+      <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3 space-y-2">
+        <div className="soul-micro">POWERTRAIN TELEMETRY</div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/60">
-            <div className="text-[10px] text-slate-400">Odometer</div>
-            <div className="font-bold text-white font-mono">{vehicle.odometerKm.toLocaleString()} km</div>
+          <div className="bg-[var(--soul-bg-sunken)] p-2 rounded-soul-xs border border-[var(--soul-line-subtle)]">
+            <div className="soul-micro">ODOMETER</div>
+            <div className="font-bold text-[var(--soul-fg-primary)] font-mono tabular-nums">{vehicle.odometerKm.toLocaleString()} km</div>
           </div>
-          <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/60">
-            <div className="text-[10px] text-slate-400">Engine RPM</div>
-            <div className="font-bold text-white font-mono">{vehicle.engineRpm} RPM</div>
+          <div className="bg-[var(--soul-bg-sunken)] p-2 rounded-soul-xs border border-[var(--soul-line-subtle)]">
+            <div className="soul-micro">ENGINE RPM</div>
+            <div className="font-bold text-[var(--soul-fg-primary)] font-mono tabular-nums">{vehicle.engineRpm} RPM</div>
           </div>
-          <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/60">
-            <div className="text-[10px] text-slate-400">Coolant Temp</div>
-            <div className={`font-bold font-mono ${vehicle.diagnostics.coolantTempC > 100 ? 'text-rose-400' : 'text-slate-200'}`}>
+          <div className="bg-[var(--soul-bg-sunken)] p-2 rounded-soul-xs border border-[var(--soul-line-subtle)]">
+            <div className="soul-micro">COOLANT TEMP</div>
+            <div className={`font-bold font-mono tabular-nums ${vehicle.diagnostics.coolantTempC > 100 ? 'text-[var(--soul-status-alert)]' : 'text-[var(--soul-fg-primary)]'}`}>
               {vehicle.diagnostics.coolantTempC} °C
             </div>
           </div>
-          <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/60">
-            <div className="text-[10px] text-slate-400">Heading</div>
-            <div className="font-bold text-white font-mono flex items-center gap-1">
-              <Compass className="w-3 h-3 text-blue-400" />
+          <div className="bg-[var(--soul-bg-sunken)] p-2 rounded-soul-xs border border-[var(--soul-line-subtle)]">
+            <div className="soul-micro">BEARING</div>
+            <div className="font-bold text-[var(--soul-fg-primary)] font-mono tabular-nums flex items-center gap-1">
+              <Compass className="w-3 h-3 text-[var(--soul-accent)]" />
               {Math.round(vehicle.heading)}°
             </div>
           </div>
         </div>
       </div>
 
-      {/* Geospatial Address & Geofence Status */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 space-y-2">
+      {/* 4. Street Address & Geofence Status */}
+      <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3 space-y-2">
         <div className="flex items-start gap-2.5">
-          <MapPin className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+          <MapPin className="w-4 h-4 text-[var(--soul-accent)] shrink-0 mt-0.5" />
           <div className="flex-1">
-            <div className="text-[11px] font-medium text-slate-400">Current Street Location</div>
-            <div className="font-semibold text-slate-100">{vehicle.address}</div>
-            <div className="text-[10px] font-mono text-slate-400 mt-0.5">
-              Lat: {vehicle.lat.toFixed(5)}, Lng: {vehicle.lng.toFixed(5)} • Ping: {vehicle.lastPingTime}
+            <div className="soul-micro">STREET LOCATION</div>
+            <div className="font-semibold text-[var(--soul-fg-primary)]">{vehicle.address}</div>
+            <div className="soul-micro text-[var(--soul-fg-muted)] mt-0.5 font-mono tabular-nums">
+              LAT {vehicle.lat.toFixed(5)} · LNG {vehicle.lng.toFixed(5)} · SLA: {vehicle.lastPingTime}
             </div>
           </div>
         </div>
 
         {vehicle.geofenceZoneName && (
-          <div className="mt-2 bg-blue-500/10 border border-blue-500/20 rounded-lg p-2 flex items-center justify-between text-[11px]">
-            <span className="text-blue-300 font-medium flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-              Inside Geofence: <strong className="text-white">{vehicle.geofenceZoneName}</strong>
+          <div className="mt-2 bg-[var(--soul-accent-quiet)] border border-[var(--soul-accent)]/30 rounded-soul-sm p-2 flex items-center justify-between text-xs">
+            <span className="text-[var(--soul-accent)] font-semibold flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--soul-accent)]" />
+              Inside Geofence: <strong>{vehicle.geofenceZoneName}</strong>
             </span>
-            <span className="text-[10px] text-blue-400 font-mono">Boundary OK</span>
+            <span className="soul-micro text-[var(--soul-accent)]">BOUNDARY OK</span>
           </div>
         )}
       </div>
 
-      {/* Assigned Route & Schedule */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
-        <div className="flex items-center justify-between mb-2">
-          <span className="font-bold text-slate-400 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-            <Route className="w-3.5 h-3.5 text-emerald-400" />
-            Active Route Assignment
+      {/* 5. Assigned Route Assignment */}
+      <div className="bg-[var(--soul-bg-surface)] border border-[var(--soul-line)] rounded-soul-lg p-3">
+        <div className="flex items-center justify-between mb-1.5">
+          <span className="soul-micro flex items-center gap-1">
+            <Route className="w-3.5 h-3.5 text-[var(--soul-status-ok)]" />
+            ACTIVE ROUTE
           </span>
-          <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
-            On Schedule
+          <span className="soul-micro text-[var(--soul-status-ok)] bg-[var(--soul-status-ok-bg)] px-1.5 py-0.5 rounded-soul-xs border border-[var(--soul-status-ok)]/30 font-bold">
+            ON SCHEDULE
           </span>
         </div>
-        <div className="text-slate-200 font-medium text-[13px]">{vehicle.assignedRouteName}</div>
-        <div className="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-slate-400 text-[11px]">
-          <span>Next Stop: <strong>{vehicle.manifest.nextStop.name}</strong></span>
-          <span className="text-cyan-400 font-bold font-mono">ETA {vehicle.manifest.nextStop.etaMinutes} mins</span>
+        <div className="text-[var(--soul-fg-primary)] font-medium text-xs">{vehicle.assignedRouteName}</div>
+        <div className="mt-2 pt-2 border-t border-[var(--soul-line-subtle)] flex items-center justify-between text-[11px]">
+          <span className="text-[var(--soul-fg-secondary)]">Next Stop: <strong className="text-[var(--soul-fg-primary)]">{vehicle.manifest.nextStop.name}</strong></span>
+          <span className="text-[var(--soul-accent)] font-mono font-bold tabular-nums">ETA {vehicle.manifest.nextStop.etaMinutes} min</span>
         </div>
       </div>
     </div>

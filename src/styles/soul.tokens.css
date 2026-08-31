@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Soul Design System — Token Specification v1.0.0 (August 2026)
+   Framework-neutral CSS Custom Properties
+   ========================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------------
+     TIER 1 · PRIMITIVES
+     -------------------------------------------------------------------------- */
+  /* Ink — Navy-tinted neutral ramp (14 steps) */
+  --soul-ink-000: #FFFFFF;
+  --soul-ink-050: #F8FAFC;
+  --soul-ink-100: #EEF2F8;
+  --soul-ink-200: #DCE3EE;
+  --soul-ink-300: #C2CEE0;
+  --soul-ink-400: #9BAEC7;
+  --soul-ink-500: #7185A2;
+  --soul-ink-600: #4F627F;
+  --soul-ink-700: #33435C;
+  --soul-ink-800: #1D2A3E;
+  --soul-ink-850: #141F30;
+  --soul-ink-900: #0E1624;
+  --soul-ink-950: #080D17;
+  --soul-ink-975: #04070D;
+
+  /* Azimuth — Primary Action Blue */
+  --soul-azimuth-300: #73A7FA;
+  --soul-azimuth-400: #4588F7;
+  --soul-azimuth-500: #2E6DE6;
+  --soul-azimuth-600: #1B54C4;
+  --soul-azimuth-700: #113D94;
+
+  /* Meridian — Teal / Cyan (Reserved strictly for Liveness & Spatial Selection) */
+  --soul-meridian-300: #6BD8E9;
+  --soul-meridian-400: #33C0D9;
+  --soul-meridian-500: #11A2BC;
+  --soul-meridian-600: #0B7F99;
+  --soul-meridian-700: #065B6E;
+
+  /* Status Primitives */
+  --soul-jade-400:    #34D399;
+  --soul-jade-500:    #10B981;
+  --soul-jade-600:    #059669;
+
+  --soul-amber-400:   #FBBF24;
+  --soul-amber-500:   #F59E0B;
+  --soul-amber-600:   #D97706;
+
+  --soul-rose-400:    #F87171;
+  --soul-rose-500:    #EF4444;
+  --soul-rose-600:    #DC2626;
+
+  --soul-violet-400:  #A78BFA;
+  --soul-violet-500:  #8B5CF6;
+  --soul-violet-600:  #7C3AED;
+
+  /* Typography */
+  --soul-font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --soul-font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --soul-font-prose: 'Source Serif 4', Georgia, serif;
+
+  /* Type scale (1.200 Minor Third anchored at 14px) */
+  --soul-text-2xs: 10px;
+  --soul-text-xs:  11px;
+  --soul-text-sm:  12px;
+  --soul-text-base: 14px;
+  --soul-text-md:  17px;
+  --soul-text-lg:  20px;
+  --soul-text-xl:  24px;
+  --soul-text-2xl: 29px;
+  --soul-text-3xl: 35px;
+  --soul-text-4xl: 42px;
+  --soul-text-5xl: 50px;
+
+  /* Leading */
+  --soul-leading-data: 1.25;
+  --soul-leading-ui: 1.45;
+  --soul-leading-prose: 1.60;
+  --soul-leading-display: 1.10;
+
+  /* Tracking */
+  --soul-track-micro: 0.08em;
+  --soul-track-tight: -0.02em;
+
+  /* Spacing Scale (4pt base with 1.5 / 1.33 alternating rhythm) */
+  --soul-space-0: 0px;
+  --soul-space-1: 2px;
+  --soul-space-2: 4px;
+  --soul-space-3: 8px;
+  --soul-space-4: 12px;
+  --soul-space-5: 16px;
+  --soul-space-6: 24px;
+  --soul-space-7: 32px;
+  --soul-space-8: 48px;
+  --soul-space-9: 64px;
+  --soul-space-10: 96px;
+  --soul-space-11: 128px;
+
+  /* Radii Scale */
+  --soul-radius-xs: 3px;
+  --soul-radius-sm: 6px;
+  --soul-radius-md: 10px;
+  --soul-radius-lg: 14px;
+  --soul-radius-xl: 20px;
+  --soul-radius-full: 9999px;
+
+  /* Motion Durations */
+  --soul-dur-instant: 80ms;
+  --soul-dur-fast: 140ms;
+  --soul-dur-base: 220ms;
+  --soul-dur-slow: 360ms;
+  --soul-dur-camera: 700ms;
+
+  --soul-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --soul-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --soul-ease-entrance: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   TIER 2 · SEMANTICS — THEME 1: DEEP FIELD (Default Dark Analytic)
+   -------------------------------------------------------------------------- */
+:root, [data-theme="deep-field"] {
+  --soul-bg-base:        #060B12;
+  --soul-bg-canvas:      #0A101A;
+  --soul-bg-surface:     #111925;
+  --soul-bg-raised:      #172130;
+  --soul-bg-sunken:      #080D15;
+  --soul-bg-hover:       rgba(233, 239, 248, 0.05);
+  --soul-bg-glass:       rgba(17, 25, 37, 0.78);
+
+  --soul-fg-primary:     #E9EFF8;
+  --soul-fg-secondary:   #B4C0D2;
+  --soul-fg-muted:       #8592A8;
+  --soul-fg-disabled:    #4F627F;
+  --soul-fg-on-accent:   #060B12;
+
+  --soul-line-subtle:    rgba(233, 239, 248, 0.06);
+  --soul-line:           rgba(233, 239, 248, 0.11);
+  --soul-line-strong:    rgba(233, 239, 248, 0.22);
+
+  --soul-action-bg:        #2E6DE6;
+  --soul-action-bg-hover:  #4588F7;
+  --soul-action-bg-active: #1B54C4;
+  --soul-action-fg:        #FFFFFF;
+
+  --soul-accent:           #33C0D9;
+  --soul-accent-quiet:     rgba(51, 192, 217, 0.14);
+  --soul-focus-ring:       #6BD8E9;
+
+  /* Fixed 8-Status Vocabulary */
+  --soul-status-ok:        #10B981;
+  --soul-status-ok-bg:     rgba(16, 185, 129, 0.14);
+  --soul-status-info:      #4588F7;
+  --soul-status-info-bg:   rgba(69, 136, 247, 0.14);
+  --soul-status-warn:      #F59E0B;
+  --soul-status-warn-bg:   rgba(245, 158, 11, 0.14);
+  --soul-status-alert:     #EF4444;
+  --soul-status-alert-bg:  rgba(239, 68, 68, 0.16);
+  --soul-status-ai:        #8B5CF6;
+  --soul-status-ai-bg:     rgba(139, 92, 246, 0.16);
+  --soul-status-idle:      #8592A8;
+  --soul-status-idle-bg:   rgba(133, 146, 168, 0.14);
+
+  /* Elevations */
+  --soul-shadow-e1: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --soul-shadow-e2: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --soul-shadow-e3: 0 12px 28px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.4);
+  --soul-shadow-e4: 0 20px 48px rgba(0, 0, 0, 0.75), 0 8px 16px rgba(0, 0, 0, 0.5);
+  --soul-shadow-e5: 0 24px 64px rgba(0, 0, 0, 0.85), 0 12px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   TIER 2 · SEMANTICS — THEME 2: DAYLIGHT (Light Boardroom / Reports)
+   -------------------------------------------------------------------------- */
+[data-theme="daylight"] {
+  --soul-bg-base:        #EEF2F8;
+  --soul-bg-canvas:      #F5F8FC;
+  --soul-bg-surface:     #FFFFFF;
+  --soul-bg-raised:      #FFFFFF;
+  --soul-bg-sunken:      #E4EAF4;
+  --soul-bg-hover:       rgba(16, 25, 37, 0.04);
+  --soul-bg-glass:       rgba(255, 255, 255, 0.85);
+
+  --soul-fg-primary:     #101925;
+  --soul-fg-secondary:   #3E4B60;
+  --soul-fg-muted:       #64728A;
+  --soul-fg-disabled:    #9BAEC7;
+  --soul-fg-on-accent:   #FFFFFF;
+
+  --soul-line-subtle:    rgba(16, 25, 37, 0.06);
+  --soul-line:           rgba(16, 25, 37, 0.12);
+  --soul-line-strong:    rgba(16, 25, 37, 0.24);
+
+  --soul-action-bg:        #1B54C4;
+  --soul-action-bg-hover:  #2E6DE6;
+  --soul-action-bg-active: #113D94;
+  --soul-action-fg:        #FFFFFF;
+
+  --soul-accent:           #0B7F99;
+  --soul-accent-quiet:     rgba(11, 127, 153, 0.12);
+  --soul-focus-ring:       #1B54C4;
+
+  --soul-status-ok:        #059669;
+  --soul-status-ok-bg:     rgba(5, 150, 105, 0.12);
+  --soul-status-info:      #1B54C4;
+  --soul-status-info-bg:   rgba(27, 84, 196, 0.12);
+  --soul-status-warn:      #D97706;
+  --soul-status-warn-bg:   rgba(217, 119, 6, 0.12);
+  --soul-status-alert:     #DC2626;
+  --soul-status-alert-bg:  rgba(220, 38, 38, 0.12);
+  --soul-status-ai:        #7C3AED;
+  --soul-status-ai-bg:     rgba(124, 58, 237, 0.12);
+  --soul-status-idle:      #64728A;
+  --soul-status-idle-bg:   rgba(100, 114, 138, 0.12);
+
+  --soul-shadow-e1: 0 1px 3px rgba(16, 25, 37, 0.08), 0 1px 2px rgba(16, 25, 37, 0.05);
+  --soul-shadow-e2: 0 4px 12px rgba(16, 25, 37, 0.10), 0 2px 4px rgba(16, 25, 37, 0.06);
+  --soul-shadow-e3: 0 12px 28px rgba(16, 25, 37, 0.12), 0 4px 8px rgba(16, 25, 37, 0.08);
+  --soul-shadow-e4: 0 20px 48px rgba(16, 25, 37, 0.16), 0 8px 16px rgba(16, 25, 37, 0.10);
+  --soul-shadow-e5: 0 24px 64px rgba(16, 25, 37, 0.20), 0 12px 24px rgba(16, 25, 37, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   TIER 2 · SEMANTICS — THEME 3: FIELD (High-Contrast Outdoor / Sunlight)
+   -------------------------------------------------------------------------- */
+[data-theme="field"] {
+  --soul-bg-base:        #000000;
+  --soul-bg-canvas:      #000000;
+  --soul-bg-surface:     #000000;
+  --soul-bg-raised:      #000000;
+  --soul-bg-sunken:      #000000;
+  --soul-bg-hover:       rgba(255, 255, 255, 0.15);
+  --soul-bg-glass:       #000000;
+
+  --soul-fg-primary:     #FFFFFF;
+  --soul-fg-secondary:   #E2E8F0;
+  --soul-fg-muted:       #CBD5E1;
+  --soul-fg-disabled:    #64748B;
+  --soul-fg-on-accent:   #000000;
+
+  --soul-line-subtle:    #334155;
+  --soul-line:           #FFFFFF;
+  --soul-line-strong:    #FFFFFF;
+
+  --soul-action-bg:        #F59E0B;
+  --soul-action-bg-hover:  #FBBF24;
+  --soul-action-bg-active: #D97706;
+  --soul-action-fg:        #000000;
+
+  --soul-accent:           #38BDF8;
+  --soul-accent-quiet:     rgba(56, 189, 248, 0.25);
+  --soul-focus-ring:       #F59E0B;
+
+  --soul-status-ok:        #34D399;
+  --soul-status-ok-bg:     rgba(52, 211, 153, 0.3);
+  --soul-status-info:      #38BDF8;
+  --soul-status-info-bg:   rgba(56, 189, 248, 0.3);
+  --soul-status-warn:      #FBBF24;
+  --soul-status-warn-bg:   rgba(251, 191, 36, 0.3);
+  --soul-status-alert:     #F87171;
+  --soul-status-alert-bg:  rgba(248, 113, 113, 0.3);
+  --soul-status-ai:        #C084FC;
+  --soul-status-ai-bg:     rgba(192, 132, 252, 0.3);
+  --soul-status-idle:      #E2E8F0;
+  --soul-status-idle-bg:   rgba(226, 232, 240, 0.3);
+
+  --soul-shadow-e1: none;
+  --soul-shadow-e2: none;
+  --soul-shadow-e3: none;
+  --soul-shadow-e4: none;
+  --soul-shadow-e5: none;
+}
+
+/* --------------------------------------------------------------------------
+   DENSITY SCALES
+   -------------------------------------------------------------------------- */
+[data-density="comfortable"] {
+  --soul-row-h: 44px;
+  --soul-control-h: 36px;
+  --soul-panel-pad: var(--soul-space-5); /* 16px */
+}
+
+[data-density="compact"] {
+  --soul-row-h: 36px;
+  --soul-control-h: 32px;
+  --soul-panel-pad: var(--soul-space-4); /* 12px */
+}
+
+[data-density="dense"] {
+  --soul-row-h: 28px;
+  --soul-control-h: 28px;
+  --soul-panel-pad: var(--soul-space-3); /* 8px */
+}
+
+/* --------------------------------------------------------------------------
+   SOUL UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+.soul-micro {
+  font-family: var(--soul-font-mono);
+  font-size: var(--soul-text-2xs);
+  letter-spacing: var(--soul-track-micro);
+  text-transform: uppercase;
+  color: var(--soul-fg-muted);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

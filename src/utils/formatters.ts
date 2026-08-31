@@ -1,3 +1,8 @@
+/**
+ * Soul Design System Formatter Utilities
+ * Follows Rule R2 (Fixed status vocabulary) & Rule R3 (Numbers carry units & basis)
+ */
+
 export function formatSecondsToHOS(seconds: number): string {
   const hrs = Math.floor(seconds / 3600);
   const mins = Math.floor((seconds % 3600) / 60);
@@ -11,32 +16,31 @@ export function formatHOSShort(seconds: number): string {
   return `${hrs}h ${mins}m`;
 }
 
-export function getStatusBadge(status: string) {
-  switch (status) {
-    case 'driving':
-      return { label: 'Driving', bg: 'bg-emerald-500/20', text: 'text-emerald-400', border: 'border-emerald-500/30', dot: 'bg-emerald-500' };
-    case 'idling':
-      return { label: 'Idling', bg: 'bg-amber-500/20', text: 'text-amber-400', border: 'border-amber-500/30', dot: 'bg-amber-500' };
-    case 'parked':
-      return { label: 'Parked', bg: 'bg-blue-500/20', text: 'text-blue-400', border: 'border-blue-500/30', dot: 'bg-blue-500' };
-    case 'alert':
-      return { label: 'Critical Alert', bg: 'bg-rose-500/20', text: 'text-rose-400', border: 'border-rose-500/30', dot: 'bg-rose-500' };
-    case 'offline':
-    default:
-      return { label: 'Offline', bg: 'bg-slate-500/20', text: 'text-slate-400', border: 'border-slate-500/30', dot: 'bg-slate-500' };
-  }
-}
+export type SoulStatusKey = 'LIVE' | 'READY' | 'COMPUTING' | 'STALE' | 'DEGRADED' | 'FAILED' | 'DRAFT' | 'LOCKED';
 
-export function getDutyStatusBadge(duty: string) {
-  switch (duty) {
+export function getSoulStatus(status: string): { label: SoulStatusKey; dotClass: string; colorVar: string; bgVar: string } {
+  switch (status.toLowerCase()) {
     case 'driving':
-      return { label: 'DRIVING', bg: 'bg-emerald-500 text-slate-950 font-bold' };
-    case 'on_duty':
-      return { label: 'ON DUTY', bg: 'bg-amber-500 text-slate-950 font-bold' };
-    case 'sleeper':
-      return { label: 'SLEEPER', bg: 'bg-indigo-500 text-white font-bold' };
-    case 'off_duty':
+    case 'live':
+      return { label: 'LIVE', dotClass: 'live', colorVar: 'var(--soul-status-ok)', bgVar: 'var(--soul-status-ok-bg)' };
+    case 'ready':
+    case 'parked':
+      return { label: 'READY', dotClass: 'ready', colorVar: 'var(--soul-status-ok)', bgVar: 'var(--soul-status-ok-bg)' };
+    case 'computing':
+    case 'idling':
+      return { label: 'COMPUTING', dotClass: 'computing', colorVar: 'var(--soul-status-info)', bgVar: 'var(--soul-status-info-bg)' };
+    case 'stale':
+      return { label: 'STALE', dotClass: 'stale', colorVar: 'var(--soul-status-warn)', bgVar: 'var(--soul-status-warn-bg)' };
+    case 'alert':
+    case 'degraded':
+      return { label: 'DEGRADED', dotClass: 'degraded', colorVar: 'var(--soul-status-warn)', bgVar: 'var(--soul-status-warn-bg)' };
+    case 'failed':
+    case 'offline':
+      return { label: 'FAILED', dotClass: 'failed', colorVar: 'var(--soul-status-alert)', bgVar: 'var(--soul-status-alert-bg)' };
+    case 'draft':
+      return { label: 'DRAFT', dotClass: 'draft', colorVar: 'var(--soul-status-idle)', bgVar: 'var(--soul-status-idle-bg)' };
+    case 'locked':
     default:
-      return { label: 'OFF DUTY', bg: 'bg-slate-600 text-slate-200' };
+      return { label: 'LOCKED', dotClass: 'locked', colorVar: 'var(--soul-status-idle)', bgVar: 'var(--soul-status-idle-bg)' };
   }
 }

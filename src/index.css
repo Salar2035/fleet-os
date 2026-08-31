@@ -1,67 +1,112 @@
+@import './styles/soul.tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply bg-[#0b1320] text-slate-100 font-sans;
+    background-color: var(--soul-bg-base);
+    color: var(--soul-fg-primary);
+    font-family: var(--soul-font-ui);
+    transition: background-color var(--soul-dur-fast) var(--soul-ease-out),
+                color var(--soul-dur-fast) var(--soul-ease-out);
   }
 }
 
-/* Custom scrollbars for high-density enterprise dashboard */
+/* Custom scrollbars according to Soul Design System */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--soul-bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(51, 65, 85, 0.8);
-  border-radius: 3px;
+  background: var(--soul-line-strong);
+  border-radius: var(--soul-radius-xs);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 1);
+  background: var(--soul-fg-muted);
 }
 
-/* Leaflet dark theme customizations */
+/* Leaflet theme-aware styling */
 .leaflet-container {
   width: 100%;
   height: 100%;
-  background: #0b1320 !important;
-  font-family: inherit;
+  background: var(--soul-bg-canvas) !important;
+  font-family: var(--soul-font-ui);
 }
 
 .leaflet-popup-content-wrapper {
-  background: #0f172a !important;
-  color: #f1f5f9 !important;
-  border: 1px solid #334155 !important;
-  border-radius: 8px !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+  background: var(--soul-bg-raised) !important;
+  color: var(--soul-fg-primary) !important;
+  border: 1px solid var(--soul-line) !important;
+  border-radius: var(--soul-radius-lg) !important;
+  box-shadow: var(--soul-shadow-e2) !important;
 }
 
 .leaflet-popup-tip {
-  background: #0f172a !important;
+  background: var(--soul-bg-raised) !important;
 }
 
-/* Vehicle marker rotation */
-.vehicle-marker-icon {
-  transition: transform 0.8s cubic-bezier(0.2, 0, 0, 1);
-  will-change: transform;
+/* Soul Micro-labels */
+.soul-micro {
+  font-family: var(--soul-font-mono);
+  font-size: var(--soul-text-2xs);
+  letter-spacing: var(--soul-track-micro);
+  text-transform: uppercase;
+  color: var(--soul-fg-muted);
 }
 
-/* Custom glow animations */
-.glow-green {
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+/* Modelled badge */
+.soul-modelled-badge {
+  font-family: var(--soul-font-mono);
+  font-size: var(--soul-text-2xs);
+  letter-spacing: var(--soul-track-micro);
+  text-transform: uppercase;
+  background-color: var(--soul-status-ai-bg);
+  color: var(--soul-status-ai);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  padding: 1px 4px;
+  border-radius: var(--soul-radius-xs);
 }
 
-.glow-red {
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+/* Status dots & badges */
+.soul-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
 }
 
-.glow-blue {
-  box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+.soul-status-dot.live {
+  background-color: var(--soul-status-ok);
+  box-shadow: 0 0 6px var(--soul-status-ok);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.soul-status-dot.ready {
+  background-color: var(--soul-status-ok);
+}
+
+.soul-status-dot.computing {
+  background-color: var(--soul-status-info);
+}
+
+.soul-status-dot.stale,
+.soul-status-dot.degraded {
+  background-color: var(--soul-status-warn);
+}
+
+.soul-status-dot.failed {
+  background-color: var(--soul-status-alert);
+}
+
+.soul-status-dot.draft,
+.soul-status-dot.locked {
+  background-color: var(--soul-status-idle);
 }
