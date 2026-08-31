@@ -1,41 +1,66 @@
-export type VehicleStatus = 'driving' | 'idling' | 'parked' | 'offline' | 'alert';
-export type DutyStatus = 'driving' | 'on_duty' | 'sleeper' | 'off_duty';
-export type VehicleType = 
-  | 'Community Shuttle' 
-  | 'Wheelchair Transit Van' 
-  | 'Commercial Hauler' 
-  | 'EV Minibus' 
-  | 'Medic Rapid Responder' 
-  | 'Cargo Sprinter';
+export type MiningCategory = 
+  | 'Ultra Haul Truck' 
+  | 'Hydraulic Excavator' 
+  | 'Autonomous Drill' 
+  | 'Wheel Loader' 
+  | 'Water Tanker' 
+  | 'Exploration Rover';
 
-export interface Passenger {
-  id: string;
-  name: string;
-  phone: string;
-  pickupStop: string;
-  dropoffStop: string;
-  scheduledPickup: string;
-  scheduledDropoff: string;
-  status: 'boarded' | 'scheduled' | 'dropped_off' | 'no_show';
-  requiresWheelchair: boolean;
-  specialAssistance?: string;
-  fareStatus: 'paid' | 'pass_holder' | 'concession' | 'subsidized';
+export type HaulCyclePhase = 
+  | 'Spotting & Loading' 
+  | 'Hauling (Loaded)' 
+  | 'Queueing at Crusher' 
+  | 'Dumping at ROM' 
+  | 'Returning (Empty)' 
+  | 'Parked at Bay';
+
+export type PitZoneType = 
+  | 'open_pit' 
+  | 'bench' 
+  | 'blast_exclusion' 
+  | 'primary_crusher' 
+  | 'rom_pad' 
+  | 'waste_dump' 
+  | 'tailings_dam';
+
+export interface MiningSensorTelemetry {
+  payloadTonnes: number;
+  maxPayloadTonnes: number;
+  tkphTireRating: number; // Tonne-Kilometre Per Hour
+  maxTkph: number;
+  hydraulicPressurePsi: number;
+  hydraulicTempC: number;
+  engineCoolantTempC: number;
+  fuelBurnRateLph: number;
+  slopeStabilityMmPerDay: number;
+  vibrationG: number;
+  cabinMethanePpm: number;
+  tirePressurePsi: {
+    frontLeft: number;
+    frontRight: number;
+    rearLeftDual: number;
+    rearRightDual: number;
+  };
 }
 
-export interface PassengerManifest {
-  isCommunityTransport: boolean;
-  currentCount: number;
-  maxCapacity: number;
-  wheelchairsOnboard: number;
-  maxWheelchairSlots: number;
-  passengers: Passenger[];
-  nextStop: {
-    name: string;
-    etaMinutes: number;
-    distanceKm: number;
-    action: 'Pickup' | 'Drop-off' | 'Transfer' | 'Terminus';
-    passengerChanges: string;
-  };
+export interface Operator {
+  id: string;
+  name: string;
+  avatar: string;
+  license: string;
+  shiftStartedAt: string;
+  shiftHoursRemaining: number;
+  fatigueRiskScore: 'low' | 'moderate' | 'high';
+  radioChannel: string;
+  safetyCertifications: string[];
+}
+
+export interface GPSWaypoint {
+  lat: number;
+  lng: number;
+  elevationM: number;
+  speed: number;
+  timestamp: string;
 }
 
 export interface DTCCode {
@@ -46,57 +71,29 @@ export interface DTCCode {
   detectedAt: string;
 }
 
-export interface Diagnostics {
-  engineHealthPct: number;
-  batterySocPct: number;
-  oilLifePct: number;
-  brakePadWearPct: number;
-  coolantTempC: number;
-  transmissionTempC: number;
-  tirePressurePsi: {
-    frontLeft: number;
-    frontRight: number;
-    rearLeft: number;
-    rearRight: number;
-  };
-  dtcCodes: DTCCode[];
-  lastDvirDate: string;
-  lastDvirStatus: 'passed' | 'minor_defect' | 'critical_defect';
-}
-
-export interface Driver {
+export interface AISafetyEvent {
   id: string;
-  name: string;
-  avatar: string;
-  phone: string;
-  email: string;
-  licenseNumber: string;
-  licenseExp: string;
-  dutyStatus: DutyStatus;
-  dutyStatusSince: string;
-  // Motive standard HOS Clocks
-  hosDriveTimeRemaining: number; // in seconds (e.g. 11h max)
-  hosDutyTimeRemaining: number;  // in seconds (e.g. 14h max)
-  hosCycleTimeRemaining: number; // in seconds (e.g. 70h/8day)
-  hosBreakTimeRemaining: number; // in seconds (e.g. 8h max driving without 30m break)
-  safetyScore: number; // 0-100
-  fatigueRiskScore: 'low' | 'moderate' | 'high' | 'critical';
-  tripsTodayCount: number;
-  distanceDrivenTodayKm: number;
-}
-
-export interface GPSWaypoint {
-  lat: number;
-  lng: number;
-  speed: number;
+  vehicleId: string;
+  vehicleCode: string;
+  driverName: string;
+  driverAvatar: string;
   timestamp: string;
+  type: 'distracted_driving' | 'cell_phone' | 'forward_collision_warning' | 'harsh_braking' | 'fatigue_drowsiness' | 'seatbelt_unbuckled';
+  severity: 'critical' | 'warning' | 'moderate';
+  status: 'needs_review' | 'coached' | 'dismissed';
+  videoThumbnail: string;
+  videoDurationSec: number;
+  speedKmh: number;
+  location: string;
+  aiConfidencePct: number;
+  notes: string;
 }
 
 export interface Vehicle {
   id: string;
-  code: string; // e.g. "VAN-104"
-  name: string; // e.g. "Metro Transit Shuttle #4"
-  type: VehicleType;
+  code: string;
+  name: string;
+  type: MiningCategory;
   make: string;
   model: string;
   year: number;
@@ -104,64 +101,109 @@ export interface Vehicle {
   vin: string;
   isElectric: boolean;
   
-  // Real-time tracking & state
-  status: VehicleStatus;
+  status: 'driving' | 'idling' | 'parked' | 'offline' | 'alert';
   lat: number;
   lng: number;
-  heading: number; // 0-360 degrees
+  elevationM: number;
+  heading: number;
   speedKmh: number;
+  haulRoadGradePct: number;
   address: string;
   lastPingTime: string;
   
-  // Telemetry
-  fuelLevelPct: number;
-  batterySocPct: number;
-  odometerKm: number;
-  engineRpm: number;
-  engineState: 'running' | 'idle' | 'off';
+  cyclePhase: HaulCyclePhase;
+  assignedPitZone: string;
+  destinationZone: string;
+  tripsTodayCount: number;
+  tonnesMovedToday: number;
   
-  // Remote state control
+  offlineBufferPacketCount: number;
+  isOfflineMode: boolean;
+  
   isImmobilized: boolean;
   isDoorsLocked: boolean;
   isHazardFlashing: boolean;
   
-  // Assigned Driver & Manifest
-  driver: Driver;
-  manifest: PassengerManifest;
-  diagnostics: Diagnostics;
-  
-  // Route history
+  sensors: MiningSensorTelemetry;
+  driver: {
+    id: string;
+    name: string;
+    avatar: string;
+    phone: string;
+    email: string;
+    licenseNumber: string;
+    licenseExp: string;
+    dutyStatus: 'driving' | 'on_duty' | 'sleeper' | 'off_duty';
+    dutyStatusSince: string;
+    hosDriveTimeRemaining: number;
+    hosDutyTimeRemaining: number;
+    hosCycleTimeRemaining: number;
+    hosBreakTimeRemaining: number;
+    safetyScore: number;
+    fatigueRiskScore: 'low' | 'moderate' | 'high';
+    tripsTodayCount: number;
+    distanceDrivenTodayKm: number;
+    radioChannel?: string;
+  };
+  manifest: {
+    isCommunityTransport: boolean;
+    currentCount: number;
+    maxCapacity: number;
+    wheelchairsOnboard: number;
+    maxWheelchairSlots: number;
+    passengers: any[];
+    nextStop: {
+      name: string;
+      etaMinutes: number;
+      distanceKm: number;
+      action: string;
+      passengerChanges: string;
+    };
+  };
+  diagnostics: {
+    engineHealthPct: number;
+    batterySocPct: number;
+    oilLifePct: number;
+    brakePadWearPct: number;
+    coolantTempC: number;
+    transmissionTempC: number;
+    tirePressurePsi: {
+      frontLeft: number;
+      frontRight: number;
+      rearLeft: number;
+      rearRight: number;
+    };
+    dtcCodes: DTCCode[];
+    lastDvirDate: string;
+    lastDvirStatus: 'passed' | 'minor_defect' | 'critical_defect';
+  };
   routeHistory: GPSWaypoint[];
   assignedRouteName: string;
   geofenceZoneName?: string;
-}
-
-export interface AISafetyEvent {
-  id: string;
-  vehicleId: string;
-  vehicleCode: string;
-  driverName: string;
-  driverAvatar: string;
-  type: 'cell_phone' | 'distracted_driving' | 'harsh_braking' | 'harsh_acceleration' | 'tailgating' | 'speeding_zone' | 'drowsiness_detected';
-  severity: 'critical' | 'warning' | 'moderate';
-  timestamp: string;
-  location: string;
-  speedKmh: number;
-  speedLimitKmh: number;
-  gForce?: number;
-  aiConfidencePct: number;
-  status: 'needs_review' | 'coached' | 'dismissed';
-  notes?: string;
-  videoDurationSec: number;
-  videoThumbnail: string;
+  fuelLevelPct: number;
+  batterySocPct: number;
+  odometerKm: number;
+  engineRpm: number;
 }
 
 export interface GeofenceZone {
   id: string;
   name: string;
-  type: 'hub' | 'depot' | 'hospital' | 'school' | 'maintenance';
+  type: PitZoneType;
   coordinates: [number, number][];
   color: string;
-  radiusMeters?: number;
+  elevationRL: number;
+  safetyStatus: 'active' | 'blast_cleared' | 'restricted' | 'evacuate';
   vehiclesInsideCount: number;
+  tonnesHourlyRate?: number;
+}
+
+export interface CADAnnotation {
+  id: string;
+  type: 'fault' | 'blast_boundary' | 'grade_marker' | 'borehole';
+  label: string;
+  coordinates: [number, number][];
+  color: string;
+  depthM?: number;
+  strikeDip?: string;
 }

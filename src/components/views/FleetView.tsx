@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 import { 
   Truck, 
-  Users, 
   ChevronRight, 
   ChevronLeft, 
-  Accessibility, 
-  AlertTriangle, 
-  BatteryCharging, 
-  Fuel, 
-  Radio, 
-  Filter
+  Weight,
+  Flame,
+  Filter,
+  Mountain,
+  AlertTriangle
 } from 'lucide-react';
-import { Vehicle, GeofenceZone } from '../../types/fleet';
+import { Vehicle, GeofenceZone, CADAnnotation } from '../../types/fleet';
 import { getSoulStatus } from '../../utils/formatters';
 import { FleetMap } from '../map/FleetMap';
 import { VehicleDetailDrawer } from '../drawer/VehicleDetailDrawer';
@@ -27,6 +25,7 @@ interface FleetViewProps {
   typeFilter: string;
   setTypeFilter: (val: string) => void;
   geofences: GeofenceZone[];
+  cadAnnotations?: CADAnnotation[];
   showGeofences: boolean;
   setShowGeofences: (val: boolean) => void;
   showTraffic: boolean;
@@ -40,7 +39,7 @@ interface FleetViewProps {
   toggleImmobilizer: (id: string) => void;
   toggleDoorLock: (id: string) => void;
   toggleHazardFlashing: (id: string) => void;
-  updatePassengerStatus: (vehicleId: string, passengerId: string, newStatus: 'boarded' | 'scheduled' | 'dropped_off' | 'no_show') => void;
+  updatePassengerStatus: (vehicleId: string, passengerId: string, newStatus: any) => void;
 }
 
 export const FleetView: React.FC<FleetViewProps> = ({
@@ -54,14 +53,11 @@ export const FleetView: React.FC<FleetViewProps> = ({
   typeFilter,
   setTypeFilter,
   geofences,
+  cadAnnotations,
   showGeofences,
   setShowGeofences,
   showTraffic,
   setShowTraffic,
-  showWeather,
-  setShowWeather,
-  showPassengerStops,
-  setShowPassengerStops,
   mapStyle,
   setMapStyle,
   toggleImmobilizer,
@@ -79,20 +75,20 @@ export const FleetView: React.FC<FleetViewProps> = ({
 
   return (
     <div className="relative w-full h-[calc(100vh-96px)] flex overflow-hidden bg-[var(--soul-bg-base)]">
-      {/* Soul Sidebar / Asset Queue (264px per Soul §6.1 / §3.6) */}
+      {/* Soul Sidebar / Heavy Mining Rig Queue */}
       <aside
         className={`relative z-10 bg-[var(--soul-bg-surface)] border-r border-[var(--soul-line)] transition-all duration-200 flex flex-col ${
           isSidebarCollapsed ? 'w-14' : 'w-72 lg:w-80'
         }`}
       >
-        {/* Header (Soul Panel Title per §5.3) */}
+        {/* Header */}
         <div className="p-3 border-b border-[var(--soul-line)] flex items-center justify-between">
           {!isSidebarCollapsed && (
             <div>
-              <div className="soul-micro">OPERATIONAL UNITS</div>
+              <div className="soul-micro">PIT HEAVY MACHINERY</div>
               <h2 className="font-bold text-[var(--soul-text-base)] text-[var(--soul-fg-primary)] flex items-center gap-2">
-                <span>Fleet Queue</span>
-                <span className="soul-micro px-1.5 py-0.2 rounded-full bg-[var(--soul-bg-sunken)] border border-[var(--soul-line)] text-[var(--soul-fg-muted)]">
+                <span>Rigs & Haulers</span>
+                <span className="soul-micro px-1.5 py-0.2 rounded-full bg-[var(--soul-bg-sunken)] border border-[var(--soul-line)] text-[var(--soul-fg-muted)] font-mono">
                   {filteredVehicles.length}
                 </span>
               </h2>
@@ -101,23 +97,21 @@ export const FleetView: React.FC<FleetViewProps> = ({
           <button
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
             className="p-1.5 rounded-soul-xs bg-[var(--soul-bg-sunken)] hover:bg-[var(--soul-bg-hover)] border border-[var(--soul-line)] text-[var(--soul-fg-muted)] hover:text-[var(--soul-fg-primary)] transition mx-auto"
-            title={isSidebarCollapsed ? "Expand Fleet List ([)" : "Collapse Fleet List (])"}
+            title={isSidebarCollapsed ? "Expand List" : "Collapse List"}
           >
             {isSidebarCollapsed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
           </button>
         </div>
 
-        {/* Filter Quick Chips (Soul §10.6) */}
+        {/* Filter Quick Chips */}
         {!isSidebarCollapsed && (
           <div className="p-2.5 border-b border-[var(--soul-line-subtle)] space-y-2 bg-[var(--soul-bg-canvas)] text-[var(--soul-text-xs)]">
-            {/* Status Filter */}
             <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
               {[
                 { id: 'all', label: 'All' },
-                { id: 'driving', label: 'Live' },
-                { id: 'idling', label: 'Computing' },
-                { id: 'parked', label: 'Ready' },
-                { id: 'alert', label: 'Degraded' },
+                { id: 'driving', label: 'Hauling' },
+                { id: 'idling', label: 'Loading' },
+                { id: 'alert', label: 'Advisory' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -133,13 +127,12 @@ export const FleetView: React.FC<FleetViewProps> = ({
               ))}
             </div>
 
-            {/* Type Filter */}
             <div className="flex items-center gap-1 text-[10px]">
               {[
-                { id: 'all', label: 'All Fleets' },
-                { id: 'community', label: '👥 Shuttles' },
-                { id: 'commercial', label: '🚚 Freight' },
-                { id: 'medic', label: '🚑 Medic' },
+                { id: 'all', label: 'All Equipment' },
+                { id: 'hauler', label: '🚚 Haulers' },
+                { id: 'excavator', label: '🚜 Shovels' },
+                { id: 'drill', label: '⚡ Drills' },
               ].map((tf) => (
                 <button
                   key={tf.id}
@@ -157,14 +150,11 @@ export const FleetView: React.FC<FleetViewProps> = ({
           </div>
         )}
 
-        {/* Fleet Queue Scrollable List */}
+        {/* Mining Rig Scrollable List */}
         <div className="flex-1 overflow-y-auto p-2 space-y-1.5">
           {filteredVehicles.map((vehicle) => {
             const isSelected = vehicle.id === selectedVehicleId;
             const statusInfo = getSoulStatus(vehicle.status);
-            const isCommunity = vehicle.manifest?.isCommunityTransport;
-            const passCount = vehicle.manifest?.currentCount || 0;
-            const maxCap = vehicle.manifest?.maxCapacity || 0;
 
             if (isSidebarCollapsed) {
               return (
@@ -179,7 +169,7 @@ export const FleetView: React.FC<FleetViewProps> = ({
                   title={`${vehicle.code} - ${vehicle.name}`}
                 >
                   <span className={`soul-status-dot ${statusInfo.dotClass} mb-1`} />
-                  <span className="text-[9px] font-mono font-bold">{vehicle.code.split('-')[1]}</span>
+                  <span className="text-[9px] font-mono font-bold">{vehicle.code}</span>
                 </button>
               );
             }
@@ -194,12 +184,15 @@ export const FleetView: React.FC<FleetViewProps> = ({
                     : 'bg-[var(--soul-bg-surface)] hover:bg-[var(--soul-bg-canvas)] border-[var(--soul-line)]'
                 }`}
               >
-                {/* Header Row */}
+                {/* Top Row */}
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="font-mono font-bold text-[var(--soul-fg-primary)] text-xs">{vehicle.code}</span>
-                      <span className={`soul-micro px-1.5 py-0.2 rounded-soul-xs flex items-center gap-1`} style={{ backgroundColor: statusInfo.bgVar, color: statusInfo.colorVar }}>
+                      <span
+                        className="soul-micro px-1.5 py-0.2 rounded-soul-xs flex items-center gap-1 font-bold"
+                        style={{ backgroundColor: statusInfo.bgVar, color: statusInfo.colorVar }}
+                      >
                         <span className={`soul-status-dot ${statusInfo.dotClass}`} />
                         {statusInfo.label}
                       </span>
@@ -209,33 +202,31 @@ export const FleetView: React.FC<FleetViewProps> = ({
                     </p>
                   </div>
 
-                  {/* Speed with R3 tabular-nums and unit */}
                   <div className="text-right font-mono">
-                    <span className="text-xs font-bold text-[var(--soul-fg-primary)] tabular-nums block">
-                      {vehicle.speedKmh} <span className="text-[9px] text-[var(--soul-fg-muted)] font-normal">km/h</span>
+                    <span className="text-xs font-bold text-[var(--soul-accent)] tabular-nums block">
+                      RL +{vehicle.elevationM}m
                     </span>
                     <span className="text-[10px] text-[var(--soul-fg-muted)] tabular-nums">
-                      {vehicle.isElectric ? `🔋 ${vehicle.batterySocPct}%` : `⛽ ${vehicle.fuelLevelPct}%`}
+                      {vehicle.speedKmh} km/h
                     </span>
                   </div>
                 </div>
 
-                {/* Sub-row: Driver & Transit Manifest */}
-                <div className="mt-2 pt-1.5 border-t border-[var(--soul-line-subtle)] flex items-center justify-between text-[10px] text-[var(--soul-fg-muted)]">
+                {/* Sub Row: Payload & TKPH or Shovel/Drill Info */}
+                <div className="mt-2 pt-1.5 border-t border-[var(--soul-line-subtle)] flex items-center justify-between text-[10px] text-[var(--soul-fg-muted)] font-mono">
                   <div className="flex items-center gap-1.5 truncate">
                     <img
                       src={vehicle.driver.avatar}
                       alt={vehicle.driver.name}
                       className="w-3.5 h-3.5 rounded-full object-cover"
                     />
-                    <span className="text-[var(--soul-fg-secondary)] truncate">{vehicle.driver.name}</span>
+                    <span className="text-[var(--soul-fg-secondary)] truncate font-sans">{vehicle.driver.name}</span>
                   </div>
 
-                  {isCommunity && (
-                    <div className="flex items-center gap-1 text-[var(--soul-accent)] font-semibold font-mono bg-[var(--soul-accent-quiet)] px-1.5 py-0.2 rounded-soul-xs">
-                      <Users className="w-2.5 h-2.5" />
-                      <span className="tabular-nums">{passCount}/{maxCap}</span>
-                      {vehicle.manifest.wheelchairsOnboard > 0 && <span>♿</span>}
+                  {vehicle.sensors.payloadTonnes > 0 && (
+                    <div className="flex items-center gap-1 text-[var(--soul-fg-primary)] font-bold">
+                      <Weight className="w-2.5 h-2.5 text-[var(--soul-accent)]" />
+                      <span className="tabular-nums">{vehicle.sensors.payloadTonnes}t</span>
                     </div>
                   )}
                 </div>
@@ -245,7 +236,7 @@ export const FleetView: React.FC<FleetViewProps> = ({
         </div>
       </aside>
 
-      {/* Main 2D Leaflet Map Canvas */}
+      {/* Main 2D/3D Geospatial Map Canvas */}
       <main className="flex-1 h-full relative">
         <FleetMap
           vehicles={filteredVehicles}
@@ -253,20 +244,17 @@ export const FleetView: React.FC<FleetViewProps> = ({
           selectedVehicleId={selectedVehicleId}
           onSelectVehicle={handleSelectVehicle}
           geofences={geofences}
+          cadAnnotations={cadAnnotations}
           showGeofences={showGeofences}
           setShowGeofences={setShowGeofences}
           showTraffic={showTraffic}
           setShowTraffic={setShowTraffic}
-          showWeather={showWeather}
-          setShowWeather={setShowWeather}
-          showPassengerStops={showPassengerStops}
-          setShowPassengerStops={setShowPassengerStops}
           mapStyle={mapStyle}
           setMapStyle={setMapStyle}
           isDrawerOpen={isDrawerOpen}
         />
 
-        {/* Detailed Slide-out Left Drawer (Soul §10.9 e3 drawer) */}
+        {/* Detailed Left Drawer */}
         <VehicleDetailDrawer
           vehicle={selectedVehicle}
           isOpen={isDrawerOpen && selectedVehicle !== null}

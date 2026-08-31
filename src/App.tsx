@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/layout/Header';
 import { FleetView } from './components/views/FleetView';
-import { SafetyHubView } from './components/views/SafetyHubView';
+import { HaulageEfficiencyView } from './components/views/HaulageEfficiencyView';
+import { BlastDrillView } from './components/views/BlastDrillView';
 import { ComplianceView } from './components/views/ComplianceView';
 import { MaintenanceView } from './components/views/MaintenanceView';
-import { CommunityDispatchView } from './components/views/CommunityDispatchView';
-import { DriverMobileAppSimulator } from './components/views/DriverMobileAppSimulator';
+import { OfflineSyncView } from './components/views/OfflineSyncView';
+import { RuggedTabletSimulator } from './components/views/RuggedTabletSimulator';
 import { CommandPalette } from './components/common/CommandPalette';
 import { useFleetSimulation } from './hooks/useFleetSimulation';
 
 export function App() {
-  const [activeView, setActiveView] = useState<'fleet' | 'safety' | 'compliance' | 'maintenance' | 'dispatch'>('fleet');
+  const [activeView, setActiveView] = useState<'fleet' | 'haulage' | 'blast' | 'compliance' | 'maintenance' | 'offline'>('fleet');
   const [isDriverAppOpen, setIsDriverAppOpen] = useState<boolean>(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
 
@@ -32,9 +33,8 @@ export function App() {
     selectedVehicle,
     selectedVehicleId,
     setSelectedVehicleId,
-    safetyEvents,
-    setSafetyEvents,
     geofences,
+    cadAnnotations,
     isSimulating,
     setIsSimulating,
     simSpeed,
@@ -101,6 +101,7 @@ export function App() {
             typeFilter={typeFilter}
             setTypeFilter={setTypeFilter}
             geofences={geofences}
+            cadAnnotations={cadAnnotations}
             showGeofences={showGeofences}
             setShowGeofences={setShowGeofences}
             showTraffic={showTraffic}
@@ -118,10 +119,15 @@ export function App() {
           />
         )}
 
-        {activeView === 'safety' && (
-          <SafetyHubView
-            safetyEvents={safetyEvents}
-            setSafetyEvents={setSafetyEvents}
+        {activeView === 'haulage' && (
+          <HaulageEfficiencyView
+            vehicles={vehicles}
+            onSelectVehicle={handleSelectVehicleFromModule}
+          />
+        )}
+
+        {activeView === 'blast' && (
+          <BlastDrillView
             vehicles={vehicles}
             onSelectVehicle={handleSelectVehicleFromModule}
           />
@@ -138,22 +144,17 @@ export function App() {
           />
         )}
 
-        {activeView === 'dispatch' && (
-          <CommunityDispatchView
-            vehicles={vehicles}
-            onSelectVehicle={handleSelectVehicleFromModule}
-            updatePassengerStatus={updatePassengerStatus}
-          />
+        {activeView === 'offline' && (
+          <OfflineSyncView vehicles={vehicles} />
         )}
       </main>
 
-      {/* Mobile Driver Terminal Simulator Modal */}
+      {/* Ruggedized Mining Tablet Terminal Simulator */}
       {selectedVehicle && (
-        <DriverMobileAppSimulator
+        <RuggedTabletSimulator
           vehicle={selectedVehicle}
           isOpen={isDriverAppOpen}
           onClose={() => setIsDriverAppOpen(false)}
-          updatePassengerStatus={updatePassengerStatus}
         />
       )}
 
@@ -163,7 +164,7 @@ export function App() {
         onClose={() => setIsCommandPaletteOpen(false)}
         vehicles={vehicles}
         onSelectVehicle={handleSelectVehicleFromModule}
-        onNavigate={setActiveView}
+        onNavigate={(v: any) => setActiveView(v)}
         onToggleTheme={setCurrentTheme}
         onToggleDensity={setCurrentDensity}
       />
